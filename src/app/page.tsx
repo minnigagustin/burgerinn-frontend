@@ -1,95 +1,53 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import { Box, Button, Container, Grid, Heading, Text } from "@chakra-ui/react";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <Container maxW="6xl" py={10}>
+      <Heading mb={2}>Bienvenido</Heading>
+      <Text mb={8} color="gray.600">
+        Suite de puntos de venta para BurgerInn.
+      </Text>
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      <Grid templateColumns={["1fr", "repeat(3, 1fr)"]} gap={6}>
+        <Box p={6} borderWidth="1px" borderRadius="lg" shadow="sm">
+          <Heading size="md" mb={3}>
+            Caja (POS)
+          </Heading>
+          <Text mb={4} color="gray.600">
+            Tomar pedidos, pagos e impresión.
+          </Text>
+          <Button as={Link} href="/pos" variant="solid">
+            Ir a Caja
+          </Button>
+        </Box>
+
+        <Box p={6} borderWidth="1px" borderRadius="lg" shadow="sm">
+          <Heading size="md" mb={3}>
+            KDS
+          </Heading>
+          <Text mb={4} color="gray.600">
+            Gestión de cocina y tiempos.
+          </Text>
+          <Button as={Link} href="/kds" variant="outline">
+            Abrir KDS
+          </Button>
+        </Box>
+
+        <Box p={6} borderWidth="1px" borderRadius="lg" shadow="sm">
+          <Heading size="md" mb={3}>
+            Board
+          </Heading>
+          <Text mb={4} color="gray.600">
+            Pantalla de órdenes listas.
+          </Text>
+          <Button as={Link} href="/board" variant="outline">
+            Ver Board
+          </Button>
+        </Box>
+      </Grid>
+    </Container>
   );
 }
